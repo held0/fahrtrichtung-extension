@@ -517,7 +517,7 @@ async function showDonateIfMilestone() {
   const count = data.openCount + 1;
   await chrome.storage.local.set({ openCount: count });
 
-  // Show banner every 25 uses
+  // Show banner every 25 uses: first time asks for a store rating, afterwards for a donation
   if (count < 25 || count % 25 !== 0) return;
 
   const banner = document.getElementById('donate-banner');
@@ -525,8 +525,24 @@ async function showDonateIfMilestone() {
   if (!banner || !text) return;
 
   text.textContent = msg('donateMilestone', String(count));
+  if (count === 25) {
+    document.getElementById('donate-appeal').textContent = msg('rateAppeal');
+    const link = document.getElementById('donate-link');
+    link.href = storeReviewUrl();
+    link.classList.add('rate');
+    link.replaceChildren(`★ ${msg('rateButton')}`);
+  }
   banner.style.display = '';
   startConfetti();
+}
+
+// Bewertungsseite im Store des jeweiligen Browsers (Opera installiert aus dem Chrome Web Store)
+function storeReviewUrl() {
+  const ua = navigator.userAgent;
+  if (/Firefox\//.test(ua)) return 'https://addons.mozilla.org/firefox/addon/fahrtrichtung-anzeige/reviews/';
+  if (/Edg\//.test(ua)) return 'https://microsoftedge.microsoft.com/addons/detail/pldcdckanhipjkgcbnjpacmihapgebci';
+  if (/Safari\//.test(ua) && !/Chrome|Chromium|OPR\//.test(ua)) return 'https://apps.apple.com/app/id6823679916?action=write-review';
+  return 'https://chromewebstore.google.com/detail/oeonipcihoehcheadnelfokabaihcggh/reviews';
 }
 
 function startConfetti() {

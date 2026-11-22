@@ -57,6 +57,12 @@
   "donateAppeal": {
     "message": "Dies ist ein Hobby-Projekt – ich freue mich über eine kleine Spende!"
   },
+  "rateAppeal": {
+    "message": "Hilft dir Fahrtrichtung? Mit einer kurzen Bewertung im Store finden es andere Bahnfahrer leichter – dauert nur ein paar Sekunden."
+  },
+  "rateButton": {
+    "message": "Im Store bewerten"
+  },
   "donateButton": {
     "message": "1€ spenden"
   },

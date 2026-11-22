@@ -57,6 +57,12 @@
   "donateAppeal": {
     "message": "This is a hobby project – I’d appreciate a small donation!"
   },
+  "rateAppeal": {
+    "message": "Is Train Direction useful to you? A quick rating in the store helps other travellers find it – it only takes a few seconds."
+  },
+  "rateButton": {
+    "message": "Rate it in the store"
+  },
   "donateButton": {
     "message": "Donate 1€"
   },

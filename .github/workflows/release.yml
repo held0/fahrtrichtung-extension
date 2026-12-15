@@ -51,6 +51,9 @@ jobs:
           ./sync-browsers.sh
 
       - name: Upload to Chrome Web Store
+        # Refresh-Token stammt noch vom alten Konto (helido, Item am 30.10.2026 umgezogen) – bis er erneuert ist,
+        # darf ein Fehlschlag hier Firefox und das GitHub-Release nicht blockieren; Chrome dann manuell hochladen.
+        continue-on-error: true
         env:
           EXTENSION_ID: ${{ secrets.CHROME_EXTENSION_ID }}
           CLIENT_ID: ${{ secrets.CHROME_CLIENT_ID }}

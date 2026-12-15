@@ -114,6 +114,15 @@
   "errSourceDown": {
     "message": "Die Wagenreihungen kommen von fernbahn.de – die Seite ist gerade überlastet oder kurz nicht erreichbar. Bitte versuche es in ein paar Minuten noch einmal."
   },
+  "pausedTitle": {
+    "message": "Fahrtrichtung pausiert"
+  },
+  "pausedText": {
+    "message": "Unsere Datenquelle für die Wagenreihungen, fernbahn.de, wird seit dem Fahrplanwechsel am 13. Dezember 2026 nicht mehr fortgeführt. Für Fahrten ab diesem Tag können wir deshalb leider keine Fahrtrichtung anzeigen. Wir suchen nach einer neuen Quelle – sobald wir eine haben, funktioniert die Erweiterung nach einem automatischen Update wieder."
+  },
+  "pausedLink": {
+    "message": "Neuigkeiten auf fahrtrichtung.info"
+  },
   "errNoData": {
     "message": "Für diesen Zug liegt leider keine Wagenreihung vor."
   },

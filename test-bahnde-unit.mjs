@@ -484,6 +484,15 @@ group('fernbahn.de down, Zug nicht im Browser-Speicher: Auskunft vom eigenen Ser
   const ctx3 = makeCtx([{ match: /fahrplan_jahr/, reply: () => ({ text: both }) }, ...fernbahnRoutes, ...bahnOk]);
   const r3 = await ctx3.handleFetchFernbahn({ ...baseReq, trainType: 'IC', journeyHint: HINT });
   assert('IC 1005 bekommt den IC-Eintrag, nicht den ICE-Eintrag', r3.segments[0].direction, 'right');
+
+  // fernbahn.de nicht fortgefuehrt: Fahrten ab dem Fahrplanwechsel 13.12.2026 -> Pause, keine Anfrage mehr
+  const ctxP = makeCtx([...fernbahnRoutes, ...bahnOk]);
+  let e = null; try { await ctxP.handleFetchFernbahn({ ...baseReq, travelDate: '2026-12-13', journeyHint: HINT }); } catch (err) { e = err; }
+  assert('Fahrt ab 13.12.2026 -> Fehlercode DATA_PAUSED', e?.code, 'DATA_PAUSED');
+  assert('dabei keine Anfrage an fernbahn.de oder bahn.de', ctxP.calls.length, 0);
+  const ctxQ = makeCtx([...fernbahnRoutes, ...bahnOk]);
+  let e2b = null; try { await ctxQ.handleFetchFernbahn({ ...baseReq, travelDate: '2026-12-12', journeyHint: HINT }); } catch (err) { e2b = err; }
+  assert('Fahrt am 12.12.2026 laeuft noch normal', e2b?.code ?? null, null);
 }
 
 console.log(`\n${passed + failed} tests: ${passed} passed, ${failed} failed`);

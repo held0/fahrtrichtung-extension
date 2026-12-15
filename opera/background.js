@@ -75,7 +75,17 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 //   { trainNumber, departureEva, departureTime: 'YYYY-MM-DDTHH:MM:SS',
 //     arrivalEva, arrivalTime, zugfahrtKey }
 // Damit findet bahn.de den Zug ohne jede Namens-/Nummernheuristik.
+// fernbahn.de wird ab Fahrplan 2027 nicht fortgefuehrt („ausbleibende Datenlieferungen“, Mitteilung 10.12.2026).
+// Fuer Fahrten ab dem Fahrplanwechsel gibt es keine verlaesslichen Reihungen mehr: die 2026er-Eintraege
+// gelten nicht fuer den neuen Fahrplan, 2027er gibt es nicht. Deshalb gar nicht erst anfragen.
+const DATA_END_DATE = '2026-12-13';
+
 async function handleFetchFernbahn({ trainNumber, trainType, fromStation, toStation, travelDate, journeyHint }) {
+  if ((travelDate || new Date().toISOString().slice(0, 10)) >= DATA_END_DATE) {
+    const err = new Error(`Keine Reihungsdaten fuer Fahrten ab ${DATA_END_DATE} (fernbahn.de nicht fortgefuehrt)`);
+    err.code = 'DATA_PAUSED';
+    throw err;
+  }
   const year = travelDate ? new Date(travelDate).getFullYear() : new Date().getFullYear();
   const url = `https://www.fernbahn.de/datenbank/suche/?fahrplan_jahr=${year}&zug_nummer=${trainNumber}&filterview[]=1&filterview[]=2&fv_suche_reihungsverzeichnis=1`;
 

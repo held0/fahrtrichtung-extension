@@ -114,6 +114,15 @@
   "errSourceDown": {
     "message": "The coach sequences come from fernbahn.de – the site is currently overloaded or briefly unavailable. Please try again in a few minutes."
   },
+  "pausedTitle": {
+    "message": "Train Direction is paused"
+  },
+  "pausedText": {
+    "message": "Our source for coach sequences, fernbahn.de, is no longer maintained since the timetable change on 13 December 2026. Unfortunately we therefore can't show the direction of travel for journeys from that date. We're looking for a new source – once we have one, the extension will work again after an automatic update."
+  },
+  "pausedLink": {
+    "message": "News on fahrtrichtung.info"
+  },
   "errNoData": {
     "message": "Unfortunately there is no coach sequence for this train."
   },

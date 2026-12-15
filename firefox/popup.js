@@ -497,6 +497,11 @@ function showFriendlyError(result) {
   const code = result?.code || '';
   const raw = result?.error || '';
   let text;
+  if (code === 'DATA_PAUSED') {
+    contentEl.innerHTML = `<div class="status paused"><p><strong>${escHtml(msg('pausedTitle'))}</strong></p><p>${escHtml(msg('pausedText'))}</p>`
+      + `<p><a href="https://fahrtrichtung.info" target="_blank">${escHtml(msg('pausedLink'))}</a></p></div>`;
+    return;
+  }
   if (SOURCE_DOWN_CODES.has(code) || /fernbahn\.de (returned|antwortet)/.test(raw)) text = msg('errSourceDown');
   else if (/^Keine Wagenreihung/.test(raw)) text = msg('errNoData');
   else text = msg('errGeneric');

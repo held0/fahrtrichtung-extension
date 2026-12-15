@@ -82,7 +82,7 @@ const DATA_END_DATE = '2026-12-13';
 
 async function handleFetchFernbahn({ trainNumber, trainType, fromStation, toStation, travelDate, journeyHint }) {
   if ((travelDate || new Date().toISOString().slice(0, 10)) >= DATA_END_DATE) {
-    const err = new Error(`Keine Reihungsdaten fuer Fahrten ab ${DATA_END_DATE} (fernbahn.de nicht fortgefuehrt)`);
+    const err = new Error(`Keine Reihungsdaten fuer Fahrten ab ${DATA_END_DATE} (Fahrplandaten werden aktualisiert)`);
     err.code = 'DATA_PAUSED';
     throw err;
   }
